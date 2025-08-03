@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recetas para Bebés 🍼</title>
+<style>
+  /* Reset y estilos base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; font-family: Arial, sans-serif;
+    background: #fff0f3; color: #9d2b4f;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  header {
+    background: #f8d7de;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 2px solid #c72e55;
+  }
+  h1, h2, h3 {
+    margin: 0 0 .5rem;
+    color: #c72e55;
+  }
+  p {
+    margin: 0 0 1rem;
+    color: #ad5c7d;
+  }
+  .container {
+    max-width: 900px;
+    margin: 1rem auto 3rem;
+    padding: 0 1rem;
+  }
+  #btn-theme {
+    position: fixed;
+    top: 1rem; right: 1rem;
+    background: #c72e55;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: .5rem 1rem;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 8px rgb(199 46 85 / 0.5);
+    transition: background-color 0.3s;
+    z-index: 1001;
+  }
+  #btn-theme:hover, #btn-theme:focus {
+    background-color: #a02642;
+    outline: none;
+  }
+  #search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: .5rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #c72e55;
+    border-radius: 25px;
+    margin: 1rem 0 2rem;
+    transition: border-color 0.3s;
+  }
+  #search-input:focus {
+    outline: none;
+    border-color: #8e1f3a;
+  }
+  #recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgb(199 46 85 / 0.2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+  .card:hover, .card:focus {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgb(199 46 85 / 0.35);
+    outline: none;
+  }
+  .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    user-select: none;
+  }
+  .card-content {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: .5rem;
+  }
+  .card-content p {
+    flex-grow: 1;
+    color: #ad5c7d;
+    margin-bottom: 1rem;
+  }
+  /* Modal */
+  #modal {
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    padding: 1rem;
+  }
+  #modal.active {
+    display: flex;
+  }
+  #modal-content {
+    background: white;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem 2.5rem 2.5rem 2.5rem;
+    position: relative;
+    box-shadow: 0 8px 16px rgb(199 46 85 / 0.4);
+    user-select: text;
+  }
+  #modal-content img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    user-select: none;
+  }
+  #modal-content h2 {
+    margin-top: 0;
+  }
+  #modal-content ul, #modal-content ol {
+    margin: .5rem 0 1.5rem 1.3rem;
+    color: #9d2b4f;
+  }
+  #modal-content ul li, #modal-content ol li {
+    margin-bottom: .3rem;
+    line-height: 1.3;
+  }
+  #modal-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #c72e55;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s;
+  }
+  #modal-close-btn:hover, #modal-close-btn:focus {
+    color: #8e1f3a;
+    outline: none;
+  }
+  /* Consejos */
+  #tips {
+    background: #f8d7de;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 4px 12px rgb(199 46 85 / 0.2);
+  }
+  #tips h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .tip {
+    border: 1px solid #c72e55;
+    border-radius: 10px;
+    margin-bottom: .7rem;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .tip-header {
+    background: #c72e55;
+    color: white;
+    padding: .8rem 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tip-header:focus {
+    outline: 3px solid #8e1f3a;
+  }
+  .tip-content {
+    max-height: 0;
+    overflow: hidden;
+    background: #fff0f3;
+    padding: 0 1rem;
+    color: #9d2b4f;
+    font-size: .95rem;
+    line-height: 1.4;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .tip.active .tip-content {
+    max-height: 100px;
+    padding: .8rem 1rem;
+  }
+  .tip-toggle-icon {
+    font-weight: bold;
+    font-size: 1.3rem;
+    line-height: 1;
+    user-select: none;
+  }
+  /* Formulario */
+  #contact {
+    background: #f8d7de;
+    border-radius: 15px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 10px rgb(199 46 85 / 0.2);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+  }
+  #contact h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  input[type="text"], input[type="email"], textarea {
+    padding: .6rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #c72e55;
+    border-radius: 25px;
+    resize: vertical;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    outline: none;
+    border-color: #8e1f3a;
+  }
+  textarea {
+    min-height: 80px;
+  }
+  button[type="submit"] {
+    background: #c72e55;
+    color: white;
+    font-weight: 700;
+    padding: .7rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgb(199 46 85 / 0.4);
+    transition: background-color 0.3s;
+  }
+  button[type="submit"]:hover, button[type="submit"]:focus {
+    background-color: #8e1f3a;
+    outline: none;
+  }
+  /* Footer */
+  footer {
+    background-color: #f8d7de;
+    border-top: 2px solid #c72e55;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #ad5c7d;
+    user-select: none;
+  }
+  /* Modo oscuro */
+  body.dark {
+    background: #2e1a22;
+    color: #ffc0cb;
+  }
+  body.dark header {
+    background-color: #5f2837;
+    border-color: #ffc0cb;
+    color: #ffc0cb;
+  }
+  body.dark #btn-theme {
+    background: #ffc0cb;
+    color: #5f2837;
+    box-shadow: 0 4px 8px rgb(255 192 203 / 0.7);
+  }
+  body.dark #btn-theme:hover, body.dark #btn-theme:focus {
+    background-color: #e29bb5;
+  }
+  body.dark #search-input {
+    background: #5f2837;
+    border-color: #ffc0cb;
+    color: #ffc0cb;
+  }
+  body.dark #search-input:focus {
+    border-color: #ffa6c4;
+  }
+  body.dark .card {
+    background: #5f2837;
+    box-shadow: 0 6px 12px rgb(255 192 203 / 0.3);
+    color: #ffc0cb;
+  }
+  body.dark .card-content p {
+    color: #e9a9bd;
+  }
+  body.dark #modal-content {
+    background: #5f2837;
+    color: #ffc0cb;
+  }
+  body.dark #tips {
+    background: #5f2837;
+    box-shadow: 0 4px 12px rgb(255 192 203 / 0.2);
+  }
+  body.dark .tip-header {
+    background: #a94c65;
+    color: #fff0f3;
+  }
+  body.dark .tip-content {
+    background: #7d4a5e;
+    color: #ffc0cb;
+  }
+  body.dark #contact {
+    background: #5f2837;
+    box-shadow: 0 4px 10px rgb(255 192 203 / 0.25);
+  }
+  body.dark input[type="text"], body.dark input[type="email"], body.dark textarea {
+    background: #7d4a5e;
+    border-color: #ffa6c4;
+    color: #fff0f3;
+  }
+  body.dark button[type="submit"] {
+    background: #ffa6c4;
+    color: #5f2837;
+    box-shadow: 0 4px 10px rgb(159 45 84 / 0.8);
+  }
+  body.dark button[type="submit"]:hover, body.dark button[type="submit"]:focus {
+    background-color: #d17695;
+  }
+  body.dark footer {
+    background-color: #5f2837;
+    border-color: #ffa6c4;
+    color: #ffc0cb;
+  }
+  /* Scrollbar modal */
+  #modal-content::-webkit-scrollbar {
+    width: 8px;
+  }
+  #modal-content::-webkit-scrollbar-thumb {
+    background: #c72e55;
+    border-radius: 4px;
+  }
+  body.dark #modal-content::-webkit-scrollbar-thumb {
+    background: #ffa6c4;
+  }
+</style>
+</head>
+<body>
+
+<button id="btn-theme" aria-label="Cambiar tema">🌙 Modo Oscuro</button>
+
+<header>
+  <h1>Recetas para Bebés 🍼</h1>
+  <p>Nutrición temprana con amor</p>
+</header>
+
+<main class="container" role="main">
+  <input type="search" id="search-input" placeholder="Buscar receta…" aria-label="Buscar receta" />
+
+  <section id="recipes" aria-live="polite" aria-relevant="additions">
+    <!-- Aquí se cargarán las recetas -->
+  </section>
+
+  <section id="tips" aria-label="Consejos de alimentación para bebés">
+    <h3>Consejos para una alimentación saludable</h3>
+
+    <div class="tip" tabindex="0">
+      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip1-content">
+        Introducción gradual
+        <span class="tip-toggle-icon">+</span>
+      </div>
+      <div class="tip-content" id="tip1-content">
+        Introduce nuevos alimentos uno a la vez para detectar posibles alergias.
+      </div>
+    </div>
+
+    <div class="tip" tabindex="0">
+      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip2-content">
+        Variedad de texturas
+        <span class="tip-toggle-icon">+</span>
+      </div>
+      <div class="tip-content" id="tip2-content">
+        Ofrece diferentes texturas para desarrollar el paladar y la masticación.
+      </div>
+    </div>
+
+    <div class="tip" tabindex="0">
+      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip3-content">
+        Hidratación adecuada
+        <span class="tip-toggle-icon">+</span>
+      </div>
+      <div class="tip-content" id="tip3-content">
+        Asegúrate que el bebé siempre tenga acceso a líquidos adecuados como agua o leche materna.
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-label="Formulario de contacto">
+    <h3>Contáctanos</h3>
+    <form id="contact-form" novalidate>
+      <input type="text" id="name" name="name" placeholder="Tu nombre" aria-label="Tu nombre" required />
+      <input type="email" id="email" name="email" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" required />
+      <textarea id="message" name="message" placeholder="Tu mensaje" aria-label="Tu mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<!-- Modal -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <div id="modal-content">
+    <button id="modal-close-btn" aria-label="Cerrar ventana">×</button>
+    <img src="" alt="" id="modal-img" />
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+    <h3>Ingredientes</h3>
+    <ul id="modal-ingredients"></ul>
+    <h3>Preparación</h3>
+    <ol id="modal-steps"></ol>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Recetas para Bebés - Todos los derechos reservados</p>
+</footer>
+
+<script>
+  // Datos de ejemplo para recetas
+  const recipes = [
+    {
+      id: 1,
+      title: "Puré de Manzana",
+      description: "Suave puré de manzana para los más pequeños.",
+      image: "https://cdn-icons-png.flaticon.com/512/415/415733.png",
+      ingredients: ["2 manzanas", "Agua"],
+      steps: [
+        "Pelar y cortar las manzanas en trozos.",
+        "Cocer en agua hasta que estén blandas.",
+        "Triturar hasta obtener un puré suave."
+      ]
+    },
+    {
+      id: 2,
+      title: "Puré de Zanahoria",
+      description: "Nutritivo puré de zanahoria fácil de digerir.",
+      image: "https://cdn-icons-png.flaticon.com/512/415/415720.png",
+      ingredients: ["3 zanahorias", "Agua"],
+      steps: [
+        "Lavar, pelar y cortar las zanahorias.",
+        "Cocer en agua hasta que estén blandas.",
+        "Triturar y dejar enfriar antes de servir."
+      ]
+    },
+    {
+      id: 3,
+      title: "Puré de Calabaza",
+      description: "Delicioso puré con sabor dulce y textura cremosa.",
+      image: "https://cdn-icons-png.flaticon.com/512/415/415727.png",
+      ingredients: ["300 g de calabaza", "Agua"],
+      steps: [
+        "Cortar la calabaza en trozos pequeños.",
+        "Cocer hasta que esté tierna.",
+        "Triturar hasta que quede una mezcla homogénea."
+      ]
+    }
+  ];
+
+  // Mostrar recetas
+  const recipesContainer = document.getElementById("recipes");
+  const searchInput = document.getElementById("search-input");
+
+  function renderRecipes(filter = "") {
+    const filtered = recipes.filter(r => r.title.toLowerCase().includes(filter.toLowerCase()));
+    if (filtered.length === 0) {
+      recipesContainer.innerHTML = "<p>No se encontraron recetas.</p>";
+      return;
+    }
+    recipesContainer.innerHTML = filtered.map(r => `
+      <article class="card" tabindex="0" role="button" aria-label="Ver receta de ${r.title}" data-id="${r.id}">
+        <img src="${r.image}" alt="Imagen de ${r.title}" />
+        <div class="card-content">
+          <h2>${r.title}</h2>
+          <p>${r.description}</p>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  renderRecipes();
+
+  // Modal
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalImg = document.getElementById("modal-img");
+  const modalIngredients = document.getElementById("modal-ingredients");
+  const modalSteps = document.getElementById("modal-steps");
+  const modalCloseBtn = document.getElementById("modal-close-btn");
+
+  recipesContainer.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const id = Number(card.dataset.id);
+    openModal(id);
+  });
+
+  recipesContainer.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      e.preventDefault();
+      const id = Number(card.dataset.id);
+      openModal(id);
+    }
+  });
+
+  function openModal(id) {
+    const recipe = recipes.find(r => r.id === id);
+    if (!recipe) return;
+    modalTitle.textContent = recipe.title;
+    modalDesc.textContent = recipe.description;
+    modalImg.src = recipe.image;
+    modalImg.alt = `Imagen de ${recipe.title}`;
+    modalIngredients.innerHTML = recipe.ingredients.map(i => `<li>${i}</li>`).join("");
+    modalSteps.innerHTML = recipe.steps.map(s => `<li>${s}</li>`).join("");
+    modal.classList.add("active");
+    modalCloseBtn.focus();
+    document.body.style.overflow = "hidden"; // Evitar scroll del fondo
+  }
+
+  modalCloseBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("active")) {
+      closeModal();
+    }
+  });
+
+  function closeModal() {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  // Buscar recetas
+  searchInput.addEventListener("input", () => {
+    renderRecipes(searchInput.value.trim());
+  });
+
+  // Modo oscuro
+  const btnTheme = document.getElementById("btn-theme");
+  btnTheme.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    if (document.body.classList.contains("dark")) {
+      btnTheme.textContent = "☀️ Modo Claro";
+    } else {
+      btnTheme.textContent = "🌙 Modo Oscuro";
+    }
+  });
+
+  // Consejos toggle
+  const tips = document.querySelectorAll("#tips .tip");
+  tips.forEach(tip => {
+    const header = tip.querySelector(".tip-header");
+    header.addEventListener("click", () => toggleTip(tip));
+    header.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleTip(tip);
+      }
+    });
+  });
+
+  function toggleTip(tip) {
+    const isActive = tip.classList.toggle("active");
+    const header = tip.querySelector(".tip-header");
+    const content = tip.querySelector(".tip-content");
+    header.setAttribute("aria-expanded", isActive);
+  }
+
+  // Formulario contacto
+  const form = document.getElementById("contact-form");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      alert("Por favor completa todos los campos correctamente.");
+      return;
+    }
+    alert("Gracias por contactarnos. Pronto te responderemos.");
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
