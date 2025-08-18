@@ -1,623 +1,598 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Recetas para Bebés 🍼</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Recetas para Bebés 🍼 | Nutrición temprana con amor</title>
+<meta name="description" content="Recetas saludables para bebés con información nutricional, edades recomendadas y favoritos.">
+<meta name="theme-color" content="#c72e55" />
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://cdn-icons-png.flaticon.com" crossorigin>
 <style>
-  /* Reset y estilos base */
-  * {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0; font-family: Arial, sans-serif;
-    background: #fff0f3; color: #9d2b4f;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  header {
-    background: #f8d7de;
-    padding: 1rem;
-    text-align: center;
-    border-bottom: 2px solid #c72e55;
-  }
-  h1, h2, h3 {
-    margin: 0 0 .5rem;
-    color: #c72e55;
-  }
-  p {
-    margin: 0 0 1rem;
-    color: #ad5c7d;
-  }
-  .container {
-    max-width: 900px;
-    margin: 1rem auto 3rem;
-    padding: 0 1rem;
-  }
-  #btn-theme {
-    position: fixed;
-    top: 1rem; right: 1rem;
-    background: #c72e55;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: .5rem 1rem;
-    cursor: pointer;
-    user-select: none;
-    box-shadow: 0 4px 8px rgb(199 46 85 / 0.5);
-    transition: background-color 0.3s;
-    z-index: 1001;
-  }
-  #btn-theme:hover, #btn-theme:focus {
-    background-color: #a02642;
-    outline: none;
-  }
-  #search-input {
-    width: 100%;
-    max-width: 400px;
-    padding: .5rem 1rem;
-    font-size: 1rem;
-    border: 2px solid #c72e55;
-    border-radius: 25px;
-    margin: 1rem 0 2rem;
-    transition: border-color 0.3s;
-  }
-  #search-input:focus {
-    outline: none;
-    border-color: #8e1f3a;
-  }
-  #recipes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
-    gap: 1.5rem;
-  }
-  .card {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 6px 12px rgb(199 46 85 / 0.2);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.3s;
-  }
-  .card:hover, .card:focus {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 20px rgb(199 46 85 / 0.35);
-    outline: none;
-  }
-  .card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    user-select: none;
-  }
-  .card-content {
-    padding: 1rem;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .card-content h2 {
-    font-size: 1.3rem;
-    margin-bottom: .5rem;
-  }
-  .card-content p {
-    flex-grow: 1;
-    color: #ad5c7d;
-    margin-bottom: 1rem;
-  }
-  /* Modal */
-  #modal {
-    position: fixed;
-    top:0; left:0; right:0; bottom:0;
-    background: rgba(0,0,0,0.6);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    backdrop-filter: blur(4px);
-    padding: 1rem;
-  }
-  #modal.active {
-    display: flex;
-  }
-  #modal-content {
-    background: white;
-    border-radius: 20px;
-    max-width: 600px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 2rem 2.5rem 2.5rem 2.5rem;
-    position: relative;
-    box-shadow: 0 8px 16px rgb(199 46 85 / 0.4);
-    user-select: text;
-  }
-  #modal-content img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 15px;
-    margin-bottom: 1rem;
-    user-select: none;
-  }
-  #modal-content h2 {
-    margin-top: 0;
-  }
-  #modal-content ul, #modal-content ol {
-    margin: .5rem 0 1.5rem 1.3rem;
-    color: #9d2b4f;
-  }
-  #modal-content ul li, #modal-content ol li {
-    margin-bottom: .3rem;
-    line-height: 1.3;
-  }
-  #modal-close-btn {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: transparent;
-    border: none;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #c72e55;
-    cursor: pointer;
-    user-select: none;
-    transition: color 0.3s;
-  }
-  #modal-close-btn:hover, #modal-close-btn:focus {
-    color: #8e1f3a;
-    outline: none;
-  }
-  /* Consejos */
-  #tips {
-    background: #f8d7de;
-    border-radius: 15px;
-    padding: 1rem 1.5rem;
-    margin: 2rem 0;
-    box-shadow: 0 4px 12px rgb(199 46 85 / 0.2);
-  }
-  #tips h3 {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-  .tip {
-    border: 1px solid #c72e55;
-    border-radius: 10px;
-    margin-bottom: .7rem;
-    overflow: hidden;
-    transition: max-height 0.35s ease;
-  }
-  .tip-header {
-    background: #c72e55;
-    color: white;
-    padding: .8rem 1rem;
-    cursor: pointer;
-    font-weight: 600;
-    user-select: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .tip-header:focus {
-    outline: 3px solid #8e1f3a;
-  }
-  .tip-content {
-    max-height: 0;
-    overflow: hidden;
-    background: #fff0f3;
-    padding: 0 1rem;
-    color: #9d2b4f;
-    font-size: .95rem;
-    line-height: 1.4;
-    transition: max-height 0.35s ease, padding 0.35s ease;
-  }
-  .tip.active .tip-content {
-    max-height: 100px;
-    padding: .8rem 1rem;
-  }
-  .tip-toggle-icon {
-    font-weight: bold;
-    font-size: 1.3rem;
-    line-height: 1;
-    user-select: none;
-  }
-  /* Formulario */
-  #contact {
-    background: #f8d7de;
-    border-radius: 15px;
-    padding: 1.5rem 2rem;
-    box-shadow: 0 4px 10px rgb(199 46 85 / 0.2);
-    max-width: 600px;
-    margin: 0 auto 3rem auto;
-  }
-  #contact h3 {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  input[type="text"], input[type="email"], textarea {
-    padding: .6rem 1rem;
-    font-size: 1rem;
-    border: 2px solid #c72e55;
-    border-radius: 25px;
-    resize: vertical;
-    transition: border-color 0.3s;
-  }
-  input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
-    outline: none;
-    border-color: #8e1f3a;
-  }
-  textarea {
-    min-height: 80px;
-  }
-  button[type="submit"] {
-    background: #c72e55;
-    color: white;
-    font-weight: 700;
-    padding: .7rem 1.5rem;
-    border: none;
-    border-radius: 25px;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgb(199 46 85 / 0.4);
-    transition: background-color 0.3s;
-  }
-  button[type="submit"]:hover, button[type="submit"]:focus {
-    background-color: #8e1f3a;
-    outline: none;
-  }
-  /* Footer */
-  footer {
-    background-color: #f8d7de;
-    border-top: 2px solid #c72e55;
-    padding: 1rem 0;
-    text-align: center;
-    font-size: 0.9rem;
-    color: #ad5c7d;
-    user-select: none;
-  }
-  /* Modo oscuro */
-  body.dark {
-    background: #2e1a22;
-    color: #ffc0cb;
-  }
-  body.dark header {
-    background-color: #5f2837;
-    border-color: #ffc0cb;
-    color: #ffc0cb;
-  }
-  body.dark #btn-theme {
-    background: #ffc0cb;
-    color: #5f2837;
-    box-shadow: 0 4px 8px rgb(255 192 203 / 0.7);
-  }
-  body.dark #btn-theme:hover, body.dark #btn-theme:focus {
-    background-color: #e29bb5;
-  }
-  body.dark #search-input {
-    background: #5f2837;
-    border-color: #ffc0cb;
-    color: #ffc0cb;
-  }
-  body.dark #search-input:focus {
-    border-color: #ffa6c4;
-  }
-  body.dark .card {
-    background: #5f2837;
-    box-shadow: 0 6px 12px rgb(255 192 203 / 0.3);
-    color: #ffc0cb;
-  }
-  body.dark .card-content p {
-    color: #e9a9bd;
-  }
-  body.dark #modal-content {
-    background: #5f2837;
-    color: #ffc0cb;
-  }
-  body.dark #tips {
-    background: #5f2837;
-    box-shadow: 0 4px 12px rgb(255 192 203 / 0.2);
-  }
-  body.dark .tip-header {
-    background: #a94c65;
-    color: #fff0f3;
-  }
-  body.dark .tip-content {
-    background: #7d4a5e;
-    color: #ffc0cb;
-  }
-  body.dark #contact {
-    background: #5f2837;
-    box-shadow: 0 4px 10px rgb(255 192 203 / 0.25);
-  }
-  body.dark input[type="text"], body.dark input[type="email"], body.dark textarea {
-    background: #7d4a5e;
-    border-color: #ffa6c4;
-    color: #fff0f3;
-  }
-  body.dark button[type="submit"] {
-    background: #ffa6c4;
-    color: #5f2837;
-    box-shadow: 0 4px 10px rgb(159 45 84 / 0.8);
-  }
-  body.dark button[type="submit"]:hover, body.dark button[type="submit"]:focus {
-    background-color: #d17695;
-  }
-  body.dark footer {
-    background-color: #5f2837;
-    border-color: #ffa6c4;
-    color: #ffc0cb;
-  }
-  /* Scrollbar modal */
-  #modal-content::-webkit-scrollbar {
-    width: 8px;
-  }
-  #modal-content::-webkit-scrollbar-thumb {
-    background: #c72e55;
-    border-radius: 4px;
-  }
-  body.dark #modal-content::-webkit-scrollbar-thumb {
-    background: #ffa6c4;
-  }
+  /* ========= Design tokens y estilos (idénticos a la versión pro) ========= */
+  :root{--bg:#fff7f9;--surface:#ffffff;--text:#7b2240;--text-muted:#a86a83;--brand:#c72e55;--brand-2:#f8d7de;--brand-3:#ffe5ec;--ok:#2e9c6a;--warn:#d67b00;--danger:#b5073c;--ring:3px solid #c72e5544;--shadow:0 8px 24px rgb(199 46 85 / 0.15);--radius:16px;--radius-sm:12px;--radius-lg:22px;--trans:.25s ease;--maxw:1100px;--card-gap:1.2rem;--grid-min:280px;font-synthesis-weight:none}
+  :root.dark{--bg:#24171c;--surface:#3e2630;--text:#ffd8e1;--text-muted:#f3b9c8;--brand:#ffa6c4;--brand-2:#5f2837;--brand-3:#7d4a5e;--ring:3px solid #ffa6c466;--shadow:0 8px 24px rgb(255 166 196 / .18)}
+  *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans";line-height:1.5;background:var(--bg);color:var(--text);transition:background-color var(--trans),color var(--trans)}img{max-width:100%;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:var(--ring);outline-offset:2px;border-radius:8px}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 1rem}
+  .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--brand-3),var(--brand-2));border-bottom:2px solid var(--brand);box-shadow:var(--shadow)}
+  .topbar{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.8rem 0}
+  .brand{display:flex;gap:.75rem;align-items:center}.logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffd6e2 55%,var(--brand-2));display:grid;place-items:center;box-shadow:var(--shadow)}.logo span{font-size:1.2rem}
+  .brand h1{font-size:1.25rem;line-height:1.1;margin:0;color:var(--text)}
+  .actions{display:flex;gap:.6rem;align-items:center}
+  .btn{appearance:none;border:0;border-radius:999px;padding:.55rem .9rem;font-weight:700;background:var(--brand);color:#fff;cursor:pointer;box-shadow:var(--shadow);transition:transform var(--trans),opacity var(--trans),background var(--trans)}
+  .btn:hover{transform:translateY(-1px)}.btn.secondary{background:transparent;color:var(--brand);border:2px solid var(--brand)}.btn.ghost{background:transparent;color:var(--text);border:1.5px dashed var(--brand)}
+  .icon-btn{display:inline-flex;gap:.45rem;align-items:center}.icon{font-style:normal}
+  #fav-count{min-width:1.25rem;height:1.25rem;padding:0 .35rem;border-radius:999px;background:#fff;color:var(--brand);display:inline-grid;place-items:center;font-size:.8rem;border:2px solid var(--brand);margin-left:.25rem}
+  .hero{padding:1.25rem 0 1rem;display:grid;gap:1rem}
+  .filters{display:grid;gap:.75rem;grid-template-columns:1fr;align-items:center}
+  .searchbar{display:flex;gap:.6rem;align-items:center;background:var(--surface);border:2px solid var(--brand);border-radius:999px;padding:.4rem .6rem;box-shadow:var(--shadow)}
+  .searchbar input[type="search"]{flex:1;border:0;background:transparent;padding:.55rem .2rem;font-size:1rem;color:var(--text)}
+  .chipset{display:flex;gap:.5rem;flex-wrap:wrap}.chip{padding:.45rem .8rem;border-radius:999px;border:1.5px solid var(--brand);background:var(--surface);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .bar-row{display:flex;gap:.6rem;flex-wrap:wrap}
+  select{border-radius:999px;border:2px solid var(--brand);background:var(--surface);padding:.5rem .8rem;color:var(--text)}
+  .carousel{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+  .slides{display:flex;scroll-behavior:smooth;overflow:auto;scroll-snap-type:x mandatory}.slide{min-width:100%;scroll-snap-align:start;position:relative}
+  .slide img{width:100%;height:260px;object-fit:cover}.slide .cap{position:absolute;inset:auto 0 0 0;padding:1rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));color:#fff}
+  .car-ctrl{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.car-ctrl button{pointer-events:auto}
+  .grid{display:grid;gap:var(--card-gap);grid-template-columns:repeat(auto-fill,minmax(var(--grid-min),1fr));margin:1.2rem 0 2rem}
+  .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .card img{width:100%;height:180px;object-fit:cover}.card-body{padding:1rem;display:flex;gap:.75rem;flex-direction:column}
+  .meta{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.9rem;color:var(--text-muted)}.badge{background:var(--brand-3);border:1px solid var(--brand);color:var(--text);border-radius:999px;padding:.25rem .55rem}
+  .rating{display:inline-flex;align-items:center;gap:.25rem}.card-actions{display:flex;gap:.5rem;margin-top:auto}.card .btn{width:100%}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+  .modal.active{display:flex}.dialog{width:min(720px,96vw);max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);border-radius:20px;box-shadow:var(--shadow);position:relative}
+  .dialog header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--brand-3);padding:1rem;z-index:2}.dialog .content{padding:1rem 1.25rem 1.5rem}
+  .dialog img.cover{width:100%;height:260px;object-fit:cover}.close-x{position:absolute;top:.6rem;right:.6rem}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.75rem 0}.info-grid div{background:var(--brand-3);border:1px solid var(--brand);border-radius:12px;padding:.6rem}
+  @media (max-width:700px){.info-grid{grid-template-columns:1fr}}
+  .tips,.contact{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.25rem;margin:1.5rem 0}
+  .accordion{display:grid;gap:.6rem}.tip{border:1.5px solid var(--brand);border-radius:12px;overflow:hidden}
+  .tip button{width:100%;text-align:left;background:var(--brand);color:#fff;border:0;padding:.75rem 1rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .tip .panel{max-height:0;overflow:hidden;background:var(--brand-3);transition:max-height .35s ease,padding .35s ease;padding:0 1rem}
+  .tip[aria-expanded="true"] .panel{max-height:600px;padding:.75rem 1rem}
+  form{display:grid;gap:.75rem}input,textarea{border-radius:12px;border:2px solid var(--brand);padding:.65rem .85rem;background:var(--surface);color:var(--text)}
+  .error{color:var(--danger);font-size:.9rem}.form-msg{padding:.6rem .8rem;border-radius:10px;border:1px solid var(--ok);background:#e8f7ef;color:var(--ok);display:none}
+  .toast-wrap{position:fixed;top:1rem;left:50%;transform:translateX(-50%);display:grid;gap:.5rem;z-index:60}.toast{background:var(--surface);border:2px solid var(--brand);padding:.6rem .9rem;border-radius:12px;box-shadow:var(--shadow)}
+  footer{border-top:2px solid var(--brand);padding:1rem 0;margin-top:1rem;color:var(--text-muted);background:var(--brand-2)}
+  .muted{color:var(--text-muted)}.center{display:grid;place-items:center}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-
-<button id="btn-theme" aria-label="Cambiar tema">🌙 Modo Oscuro</button>
-
-<header>
-  <h1>Recetas para Bebés 🍼</h1>
-  <p>Nutrición temprana con amor</p>
-</header>
-
-<main class="container" role="main">
-  <input type="search" id="search-input" placeholder="Buscar receta…" aria-label="Buscar receta" />
-
-  <section id="recipes" aria-live="polite" aria-relevant="additions">
-    <!-- Aquí se cargarán las recetas -->
-  </section>
-
-  <section id="tips" aria-label="Consejos de alimentación para bebés">
-    <h3>Consejos para una alimentación saludable</h3>
-
-    <div class="tip" tabindex="0">
-      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip1-content">
-        Introducción gradual
-        <span class="tip-toggle-icon">+</span>
+  <a href="#main" class="sr-only" data-i18n="skip">Saltar al contenido</a>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>🍼</span></div>
+        <div>
+          <h1 data-i18n="brand">Recetas para Bebés</h1>
+          <div class="muted" style="font-size:.95rem" data-i18n="subtitle">Nutrición temprana con amor</div>
+        </div>
       </div>
-      <div class="tip-content" id="tip1-content">
-        Introduce nuevos alimentos uno a la vez para detectar posibles alergias.
+      <div class="actions">
+        <select id="lang" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="btn-theme" class="btn secondary icon-btn" aria-pressed="false" aria-label="Cambiar tema"><span id="theme-label">🌙 Modo Oscuro</span></button>
+        <button id="btn-favs" class="btn icon-btn" aria-label="Ver favoritos"><span data-i18n="favorites">Favoritos</span> <span id="fav-count" aria-live="polite" aria-atomic="true">0</span></button>
       </div>
     </div>
+  </header>
 
-    <div class="tip" tabindex="0">
-      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip2-content">
-        Variedad de texturas
-        <span class="tip-toggle-icon">+</span>
+  <main id="main" class="container" role="main" aria-live="polite">
+    <section class="hero" aria-label="Búsqueda y destacados">
+      <div class="filters" role="region" aria-labelledby="filtros-title">
+        <h2 id="filtros-title" class="sr-only" data-i18n="filters">Filtros</h2>
+        <div class="searchbar" role="search">
+          <label for="q" class="sr-only" data-i18n="searchLabel">Buscar receta</label>
+          <input id="q" type="search" placeholder="Buscar por nombre o ingrediente..." autocomplete="off" aria-describedby="search-hint" />
+          <button id="btn-clear" class="btn ghost" aria-label="Limpiar">✖</button>
+        </div>
+        <div id="search-hint" class="muted" style="margin-top:-.35rem" data-i18n="searchHint">Ej: manzana, calabaza, avena…</div>
+
+        <div class="chipset" role="group" aria-label="Categorías">
+          <button class="chip" data-cat="todas" aria-pressed="true" data-i18n="catAll">Todas</button>
+          <button class="chip" data-cat="frutas" data-i18n="catFruits">Frutas</button>
+          <button class="chip" data-cat="verduras" data-i18n="catVeggies">Verduras</button>
+          <button class="chip" data-cat="cereales" data-i18n="catGrains">Cereales</button>
+          <button class="chip" data-cat="proteínas" data-i18n="catProteins">Proteínas suaves</button>
+        </div>
+
+        <div class="bar-row">
+          <label class="sr-only" for="age" data-i18n="age">Edad</label>
+          <select id="age">
+            <option value="todas" data-i18n="ageAll">Todas las edades</option>
+            <option value="4-6" data-i18n="age46">4–6 meses</option>
+            <option value="6-8" data-i18n="age68">6–8 meses</option>
+            <option value="8-12" data-i18n="age812">8–12 meses</option>
+          </select>
+
+          <label class="sr-only" for="sort" data-i18n="sort">Ordenar</label>
+          <select id="sort">
+            <option value="pop" data-i18n="sortPopular">Más populares</option>
+            <option value="tiempo" data-i18n="sortTime">Menor tiempo</option>
+            <option value="alf" data-i18n="sortAZ">A–Z</option>
+          </select>
+        </div>
       </div>
-      <div class="tip-content" id="tip2-content">
-        Ofrece diferentes texturas para desarrollar el paladar y la masticación.
+
+      <div class="carousel" aria-roledescription="carrusel" aria-label="Recetas destacadas">
+        <div class="slides" id="slides" tabindex="0"></div>
+        <div class="car-ctrl" aria-hidden="false">
+          <button class="btn secondary" id="prev" aria-label="Anterior">⟵</button>
+          <button class="btn secondary" id="next" aria-label="Siguiente">⟶</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Listado de recetas">
+      <div id="results-count" class="muted" aria-live="polite" aria-atomic="true" style="margin-top:1rem"></div>
+      <div class="grid" id="grid"></div>
+      <div id="empty" class="center muted" hidden data-i18n="noResults">No se encontraron recetas. Prueba con otra búsqueda o filtro.</div>
+    </section>
+
+    <section class="tips" aria-label="Consejos">
+      <h2 data-i18n="tipsTitle">Consejos para una alimentación saludable</h2>
+      <div class="accordion">
+        <article class="tip" aria-expanded="false">
+          <button aria-controls="t1"><span data-i18n="tip1">Introducción gradual</span> <span>＋</span></button>
+          <div id="t1" class="panel" data-i18n="tip1Body">Introduce nuevos alimentos uno a la vez y espera 2–3 días.</div>
+        </article>
+        <article class="tip" aria-expanded="false">
+          <button aria-controls="t2"><span data-i18n="tip2">Variedad de texturas</span> <span>＋</span></button>
+          <div id="t2" class="panel" data-i18n="tip2Body">Ofrece diferentes texturas (puré, triturado, trocitos blandos).</div>
+        </article>
+        <article class="tip" aria-expanded="false">
+          <button aria-controls="t3"><span data-i18n="tip3">Higiene y seguridad</span> <span>＋</span></button>
+          <div id="t3" class="panel" data-i18n="tip3Body">Lava manos y utensilios. Evita sal, azúcar y miel &lt; 12 meses.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" aria-label="Formulario de contacto">
+      <h2 data-i18n="contact">Contáctanos</h2>
+      <p class="muted" data-i18n="contactHint">¿Tienes una receta o duda? Escríbenos.</p>
+      <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
+      <form id="contact-form" novalidate>
+        <div>
+          <label for="name" data-i18n="name">Tu nombre</label>
+          <input id="name" name="name" type="text" required placeholder="Ej. Maria" />
+          <div class="error" id="err-name" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="email" data-i18n="email">Tu correo</label>
+          <input id="email" name="email" type="email" required placeholder="Tu correo" />
+          <div class="error" id="err-email" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="message" data-i18n="message">Tu mensaje</label>
+          <textarea id="message" name="message" required rows="4" placeholder="Escribe aquí…"></textarea>
+          <div class="error" id="err-message" aria-live="polite"></div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn icon-btn" type="submit" data-i18n="send">📨 Enviar</button>
+          <button type="reset" class="btn secondary" data-i18n="reset">Reiniciar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="dialog" id="dialog" tabindex="-1">
+      <button class="btn secondary close-x" id="modal-close" aria-label="Cerrar">✖</button>
+      <header>
+        <h3 id="modal-title" style="margin:.2rem 0"></h3>
+        <div id="modal-sub" class="muted"></div>
+      </header>
+      <img id="modal-img" class="cover" src="" alt="">
+      <div class="content">
+        <p id="modal-desc"></p>
+        <div class="info-grid">
+          <div><strong data-i18n="age">Edad:</strong> <span id="m-age"></span></div>
+          <div><strong data-i18n="time">Tiempo:</strong> <span id="m-time"></span></div>
+          <div><strong data-i18n="texture">Textura:</strong> <span id="m-texture"></span></div>
+          <div><strong data-i18n="allergens">Alergenos:</strong> <span id="m-allergens"></span></div>
+        </div>
+        <h4 data-i18n="ingredients">Ingredientes</h4>
+        <ul id="m-ingredients" class="list"></ul>
+        <h4 data-i18n="steps">Preparación</h4>
+        <ol id="m-steps" class="list"></ol>
       </div>
     </div>
-
-    <div class="tip" tabindex="0">
-      <div class="tip-header" tabindex="0" role="button" aria-expanded="false" aria-controls="tip3-content">
-        Hidratación adecuada
-        <span class="tip-toggle-icon">+</span>
-      </div>
-      <div class="tip-content" id="tip3-content">
-        Asegúrate que el bebé siempre tenga acceso a líquidos adecuados como agua o leche materna.
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" aria-label="Formulario de contacto">
-    <h3>Contáctanos</h3>
-    <form id="contact-form" novalidate>
-      <input type="text" id="name" name="name" placeholder="Tu nombre" aria-label="Tu nombre" required />
-      <input type="email" id="email" name="email" placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" required />
-      <textarea id="message" name="message" placeholder="Tu mensaje" aria-label="Tu mensaje" required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-  </section>
-</main>
-
-<!-- Modal -->
-<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
-  <div id="modal-content">
-    <button id="modal-close-btn" aria-label="Cerrar ventana">×</button>
-    <img src="" alt="" id="modal-img" />
-    <h2 id="modal-title"></h2>
-    <p id="modal-desc"></p>
-    <h3>Ingredientes</h3>
-    <ul id="modal-ingredients"></ul>
-    <h3>Preparación</h3>
-    <ol id="modal-steps"></ol>
   </div>
-</div>
 
-<footer>
-  <p>© 2025 Recetas para Bebés - Todos los derechos reservados</p>
-</footer>
+  <div class="toast-wrap" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <footer>
+    <div class="container center">
+      <p>© 2025 <span data-i18n="brand">Recetas para Bebés</span> — <span data-i18n="made">Hecho con cariño.</span> <span class="muted" data-i18n="updated">Última actualización:</span> <span class="muted"><time id="last-upd"></time></span></p>
+    </div>
+  </footer>
 
 <script>
-  // Datos de ejemplo para recetas
-  const recipes = [
-    {
-      id: 1,
-      title: "Puré de Manzana",
-      description: "Suave puré de manzana para los más pequeños.",
-      image: "https://cdn-icons-png.flaticon.com/512/415/415733.png",
-      ingredients: ["2 manzanas", "Agua"],
-      steps: [
-        "Pelar y cortar las manzanas en trozos.",
-        "Cocer en agua hasta que estén blandas.",
-        "Triturar hasta obtener un puré suave."
-      ]
-    },
-    {
-      id: 2,
-      title: "Puré de Zanahoria",
-      description: "Nutritivo puré de zanahoria fácil de digerir.",
-      image: "https://cdn-icons-png.flaticon.com/512/415/415720.png",
-      ingredients: ["3 zanahorias", "Agua"],
-      steps: [
-        "Lavar, pelar y cortar las zanahorias.",
-        "Cocer en agua hasta que estén blandas.",
-        "Triturar y dejar enfriar antes de servir."
-      ]
-    },
-    {
-      id: 3,
-      title: "Puré de Calabaza",
-      description: "Delicioso puré con sabor dulce y textura cremosa.",
-      image: "https://cdn-icons-png.flaticon.com/512/415/415727.png",
-      ingredients: ["300 g de calabaza", "Agua"],
-      steps: [
-        "Cortar la calabaza en trozos pequeños.",
-        "Cocer hasta que esté tierna.",
-        "Triturar hasta que quede una mezcla homogénea."
-      ]
-    }
-  ];
-
-  // Mostrar recetas
-  const recipesContainer = document.getElementById("recipes");
-  const searchInput = document.getElementById("search-input");
-
-  function renderRecipes(filter = "") {
-    const filtered = recipes.filter(r => r.title.toLowerCase().includes(filter.toLowerCase()));
-    if (filtered.length === 0) {
-      recipesContainer.innerHTML = "<p>No se encontraron recetas.</p>";
-      return;
-    }
-    recipesContainer.innerHTML = filtered.map(r => `
-      <article class="card" tabindex="0" role="button" aria-label="Ver receta de ${r.title}" data-id="${r.id}">
-        <img src="${r.image}" alt="Imagen de ${r.title}" />
-        <div class="card-content">
-          <h2>${r.title}</h2>
-          <p>${r.description}</p>
-        </div>
-      </article>
-    `).join("");
+/* ============================
+   i18n strings
+============================ */
+const I18N = {
+  es: {
+    skip:"Saltar al contenido", brand:"Recetas para Bebés", subtitle:"Nutrición temprana con amor",
+    favorites:"Favoritos", filters:"Filtros", searchLabel:"Buscar receta",
+    searchHint:"Ej: manzana, calabaza, avena…", catAll:"Todas", catFruits:"Frutas", catVeggies:"Verduras", catGrains:"Cereales", catProteins:"Proteínas suaves",
+    age:"Edad", ageAll:"Todas las edades", age46:"4–6 meses", age68:"6–8 meses", age812:"8–12 meses",
+    sort:"Ordenar", sortPopular:"Más populares", sortTime:"Menor tiempo", sortAZ:"A–Z",
+    tipsTitle:"Consejos para una alimentación saludable", tip1:"Introducción gradual", tip1Body:"Introduce nuevos alimentos uno a la vez y espera 2–3 días.",
+    tip2:"Variedad de texturas", tip2Body:"Ofrece diferentes texturas (puré, triturado, trocitos blandos).",
+    tip3:"Higiene y seguridad", tip3Body:"Lava manos y utensilios. Evita sal, azúcar y miel < 12 meses.",
+    contact:"Contáctanos", contactHint:"¿Tienes una receta o duda? Escríbenos.",
+    name:"Tu nombre", email:"Tu correo", message:"Tu mensaje", send:"Enviar", reset:"Reiniciar",
+    noResults:"No se encontraron recetas. Prueba con otra búsqueda o filtro.",
+    time:"Tiempo", texture:"Textura", allergens:"Alergenos", ingredients:"Ingredientes", steps:"Preparación",
+    made:"Hecho con cariño.", updated:"Última actualización:"
+  },
+  en: {
+    skip:"Skip to content", brand:"Baby Recipes", subtitle:"Early nutrition with love",
+    favorites:"Favorites", filters:"Filters", searchLabel:"Search recipe",
+    searchHint:"E.g., apple, pumpkin, oats…", catAll:"All", catFruits:"Fruits", catVeggies:"Veggies", catGrains:"Grains", catProteins:"Gentle proteins",
+    age:"Age", ageAll:"All ages", age46:"4–6 months", age68:"6–8 months", age812:"8–12 months",
+    sort:"Sort", sortPopular:"Most popular", sortTime:"Shortest time", sortAZ:"A–Z",
+    tipsTitle:"Healthy feeding tips", tip1:"Gradual introduction", tip1Body:"Introduce new foods one at a time and wait 2–3 days.",
+    tip2:"Texture variety", tip2Body:"Offer different textures (purée, mashed, soft pieces).",
+    tip3:"Hygiene & safety", tip3Body:"Wash hands & utensils. Avoid salt, added sugar, and honey < 12 months.",
+    contact:"Contact us", contactHint:"Have a recipe or question? Write to us.",
+    name:"Your name", email:"Your email", message:"Your message", send:"Send", reset:"Reset",
+    noResults:"No recipes found. Try another search or filter.",
+    time:"Time", texture:"Texture", allergens:"Allergens", ingredients:"Ingredients", steps:"Preparation",
+    made:"Made with care.", updated:"Last updated:"
   }
-
-  renderRecipes();
-
-  // Modal
-  const modal = document.getElementById("modal");
-  const modalTitle = document.getElementById("modal-title");
-  const modalDesc = document.getElementById("modal-desc");
-  const modalImg = document.getElementById("modal-img");
-  const modalIngredients = document.getElementById("modal-ingredients");
-  const modalSteps = document.getElementById("modal-steps");
-  const modalCloseBtn = document.getElementById("modal-close-btn");
-
-  recipesContainer.addEventListener("click", (e) => {
-    const card = e.target.closest(".card");
-    if (!card) return;
-    const id = Number(card.dataset.id);
-    openModal(id);
+};
+const LANG = {
+  get(){ return localStorage.getItem("lang") || (navigator.language||"es").slice(0,2).replace(/[^a-z]/gi,"") || "es"; },
+  set(v){ localStorage.setItem("lang", v); }
+};
+function applyI18n(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if(I18N[lang] && I18N[lang][key]) el.textContent = I18N[lang][key];
   });
+  // placeholder dinámico del buscador:
+  const q = document.getElementById("q");
+  q.placeholder = (lang==="en") ? "Search by name or ingredient..." : "Buscar por nombre o ingrediente...";
+  // botones carrusel prev/next labels
+  document.getElementById("prev").setAttribute("aria-label", lang==="en"?"Previous":"Anterior");
+  document.getElementById("next").setAttribute("aria-label", lang==="en"?"Next":"Siguiente");
+}
+document.getElementById("lang").value = ["es","en"].includes(LANG.get()) ? LANG.get() : "es";
 
-  recipesContainer.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      const card = e.target.closest(".card");
-      if (!card) return;
-      e.preventDefault();
-      const id = Number(card.dataset.id);
-      openModal(id);
-    }
+/* ============================
+   Data recetas (con textos ES/EN)
+============================ */
+const RECIPES = [
+  { id:1, cat:"frutas", age:"4-6", time:12, rating:4.8, texture:{es:"Puré fino",en:"Smooth purée"},
+    image:"https://images.unsplash.com/photo-1600984177310-c86c8f8fa9c7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title:{es:"Puré de Manzana",en:"Apple Purée"},
+    desc:{es:"Suave puré de manzana, ideal como primera fruta.", en:"Soft apple purée, ideal as a first fruit."},
+    ingredients:{ es:["2 manzanas dulces","Agua (lo justo)"], en:["2 sweet apples","Water (just enough)"] },
+    steps:{ es:["Pelar y cortar en trozos.","Cocer al vapor 8–10 min.","Triturar textura fina."],
+            en:["Peel and chop.","Steam 8–10 min.","Blend to smooth texture."] },
+    vitamins:["Vit C","Fiber"], allergens:[], tags:{es:["suave","sin azúcar"], en:["soft","no added sugar"]}
+  },
+  { id:2, cat:"verduras", age:"4-6", time:15, rating:4.7, texture:{es:"Puré fino",en:"Smooth purée"},
+    image:"https://www.pequerecetas.com/wp-content/uploads/2015/06/pure-zanahoria-bebes-6-meses.jpg",
+    title:{es:"Puré de Zanahoria",en:"Carrot Purée"},
+    desc:{es:"Dulce y fácil de digerir.",en:"Sweet and easy to digest."},
+    ingredients:{ es:["3 zanahorias medianas","Agua"], en:["3 medium carrots","Water"] },
+    steps:{ es:["Lavar, pelar y cortar.","Cocer al vapor.","Triturar y templar."],
+            en:["Wash, peel and chop.","Steam until tender.","Blend and let cool."] },
+    vitamins:["A","K","Fiber"], allergens:[], tags:{es:["colorido","primeras verduras"],en:["colorful","first veggies"]}
+  },
+  { id:3, cat:"verduras", age:"4-6", time:18, rating:4.6, texture:{es:"Puré cremoso",en:"Creamy purée"},
+    image:"https://www.conmishijos.com/assets/posts/15000/15009-como-hacer-pure-de-calabaza-receta-facil-y-rapida.jpg",
+    title:{es:"Puré de Calabaza",en:"Pumpkin Purée"},
+    desc:{es:"Dulce natural y textura cremosa.",en:"Naturally sweet and creamy."},
+    ingredients:{ es:["300 g calabaza","Agua"], en:["300 g pumpkin","Water"] },
+    steps:{ es:["Cortar en dados.","Cocer hasta tierna.","Triturar homogéneo."],
+            en:["Dice.","Cook until tender.","Blend until smooth."] },
+    vitamins:["A","C"], allergens:[], tags:{es:["otoño","cremoso"],en:["autumn","creamy"]}
+  },
+  { id:4, cat:"cereales", age:"6-8", time:10, rating:4.9, texture:{es:"Avena cremosa",en:"Creamy oats"},
+    image:"https://plus.unsplash.com/premium_photo-1691010744402-b8587568e4eb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title:{es:"Avena con Plátano",en:"Oats with Banana"},
+    desc:{es:"Avena suave endulzada con plátano.",en:"Soft oats sweetened with banana."},
+    ingredients:{ es:["3 cdas avena finos","120 ml agua o leche materna","1/2 plátano"],
+                  en:["3 tbsp fine oats","120 ml water or breast milk","1/2 banana"] },
+    steps:{ es:["Cocer la avena 5 min.","Aplastar el plátano.","Mezclar y ajustar líquido."],
+            en:["Cook oats 5 min.","Mash the banana.","Combine and adjust liquid."] },
+    vitamins:["B1","B6","Mn"], allergens:["Gluten"], tags:{es:["energía","desayuno"],en:["energy","breakfast"]}
+  },
+  { id:5, cat:"frutas", age:"6-8", time:7, rating:4.8, texture:{es:"Cremoso",en:"Creamy"},
+    image:"https://mibebeyyo.elmundo.es/images/herramientas/recetas/570/CREMA_PERA_YOGUR_570.webp",
+    title:{es:"Pera y Yogur Natural",en:"Pear & Yogurt"},
+    desc:{es:"Combinación fresca de pera con yogur natural.",en:"Fresh pear with natural yogurt."},
+    ingredients:{ es:["1 pera madura","80 g yogur natural"], en:["1 ripe pear","80 g plain yogurt"] },
+    steps:{ es:["Pelar y triturar la pera.","Mezclar con el yogur."],
+            en:["Peel and blend pear.","Mix with yogurt."] },
+    vitamins:["C","Ca"], allergens:["Dairy"], tags:{es:["fresco","merienda"],en:["fresh","snack"]}
+  },
+  { id:6, cat:"proteínas", age:"6-8", time:22, rating:4.7, texture:{es:"Puré triturado",en:"Mashed purée"},
+    image:"https://mibebeyyo.elmundo.es/images/herramientas/recetas/570/POLLO_CALABACIN_SEMOLA_570.webp",
+    title:{es:"Pollo y Calabacín",en:"Chicken & Zucchini"},
+    desc:{es:"Proteína suave con verdura ligera.",en:"Gentle protein with light veggie."},
+    ingredients:{ es:["60 g pechuga pollo","1/2 calabacín","Agua/Caldo"], en:["60 g chicken breast","1/2 zucchini","Water/Broth"] },
+    steps:{ es:["Cocer pollo y calabacín.","Triturar con líquido."],
+            en:["Cook chicken and zucchini.","Blend with liquid."] },
+    vitamins:["Protein","B3"], allergens:[], tags:{es:["proteína suave","comida"],en:["gentle protein","meal"]}
+  },
+  { id:7, cat:"verduras", age:"6-8", time:18, rating:4.6, texture:{es:"Puré cremoso",en:"Creamy purée"},
+    image:"https://images.unsplash.com/photo-1736752346246-61f4daedfde0?q=80&w=683&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title:{es:"Puré de Batata",en:"Sweet Potato Purée"},
+    desc:{es:"Batata dulce con textura sedosa.",en:"Sweet potato with silky texture."},
+    ingredients:{ es:["1 batata mediana","Agua"], en:["1 medium sweet potato","Water"] },
+    steps:{ es:["Pelar y cortar.","Cocer al vapor 12–15 min.","Triturar y servir."],
+            en:["Peel and chop.","Steam 12–15 min.","Blend and serve."] },
+    vitamins:["A","C","K"], allergens:[], tags:{es:["dulce","saciante"],en:["sweet","filling"]}
+  },
+  { id:8, cat:"proteínas", age:"8-12", time:25, rating:4.8, texture:{es:"Puré/triturado",en:"Purée/mashed"},
+    image:"https://images.unsplash.com/photo-1741026079488-f22297dc3036?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title:{es:"Lenteja Pelada con Verduras",en:"Red Lentils with Veggies"},
+    desc:{es:"Lenteja roja pelada, más digestiva.",en:"Red split lentils, easier to digest."},
+    ingredients:{ es:["50 g lenteja roja","Zanahoria y calabacín","Agua"], en:["50 g red split lentils","Carrot & zucchini","Water"] },
+    steps:{ es:["Enjuagar lenteja.","Cocer 15–18 min con verduras.","Triturar o chafar."],
+            en:["Rinse lentils.","Cook 15–18 min with veggies.","Blend or mash."] },
+    vitamins:["Iron","Protein","Fiber"], allergens:[], tags:{es:["legumbres","hierro"],en:["legumes","iron"]}
+  },
+  { id:9, cat:"frutas", age:"6-8", time:15, rating:4.7, texture:{es:"Puré fino",en:"Smooth purée"},
+    image:"https://goodfoodgoodmove.org/sites/default/files/styles/500x480/public/2024-03/apple-pear-sauce.jpg?itok=mhQhTRTb",
+    title:{es:"Manzana, Pera y Canela",en:"Apple, Pear & Cinnamon"},
+    desc:{es:"Compota suave con toque aromático.",en:"Soft compote with a warm aroma."},
+    ingredients:{ es:["1 manzana","1 pera","Pizca de canela"], en:["1 apple","1 pear","Pinch of cinnamon"] },
+    steps:{ es:["Cocer frutas.","Triturar y añadir canela."],
+            en:["Cook fruits.","Blend and add cinnamon."] },
+    vitamins:["C","Fiber"], allergens:[], tags:{es:["aromático","postre"],en:["aromatic","dessert"]}
+  },
+  { id:10, cat:"cereales", age:"8-12", time:20, rating:4.6, texture:{es:"Cremoso",en:"Creamy"},
+    image:"https://plus.unsplash.com/premium_photo-1699986347606-b9f6f935a42b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    title:{es:"Arroz Cremoso con Calabaza",en:"Creamy Rice with Pumpkin"},
+    desc:{es:"Arroz bien cocido con calabaza.",en:"Well-cooked rice with pumpkin."},
+    ingredients:{ es:["3 cdas arroz","Calabaza en dados","Agua"], en:["3 tbsp rice","Diced pumpkin","Water"] },
+    steps:{ es:["Cocer hasta muy tierno.","Triturar ligeramente o chafar."],
+            en:["Cook until very tender.","Blend lightly or mash."] },
+    vitamins:["Carbs","A"], allergens:[], tags:{es:["saciante","suave"],en:["filling","soft"]}
+  },
+  { id:11, cat:"proteínas", age:"8-12", time:10, rating:4.5, texture:{es:"Untable suave",en:"Soft spread"},
+    image:"https://cdn.pixabay.com/photo/2020/02/09/22/28/hummus-4834772_1280.jpg",
+    title:{es:"Hummus de Garbanzo Suave",en:"Soft Chickpea Hummus"},
+    desc:{es:"Versión suave sin sal.",en:"Salt-free gentle version."},
+    ingredients:{ es:["1/2 taza garbanzo cocido sin piel","1 cda tahini (opcional)","Agua o yogur"],
+                  en:["1/2 cup cooked, skinned chickpeas","1 tbsp tahini (optional)","Water or yogurt"] },
+    steps:{ es:["Procesar hasta suave.","Ajustar líquido."],
+            en:["Process until smooth.","Adjust liquid."] },
+    vitamins:["Protein","Iron"], allergens:["Sesame (tahini)"], tags:{es:["untable","merienda"],en:["spread","snack"]}
+  },
+  { id:12, cat:"proteínas", age:"8-12", time:18, rating:4.6, texture:{es:"Triturado",en:"Mashed"},
+    image:"https://babybio.es/modules/ph_simpleblog/covers/93.png",
+    title:{es:"Pescado Blanco con Patata",en:"White Fish with Potato"},
+    desc:{es:"Pescado blanco suave con patata.",en:"Gentle white fish with potato."},
+    ingredients:{ es:["60 g merluza/bacalao","1 patata pequeña","Agua"], en:["60 g hake/cod","1 small potato","Water"] },
+    steps:{ es:["Cocer al vapor y triturar."], en:["Steam and mash together."] },
+    vitamins:["Protein","B12","Se"], allergens:["Fish"], tags:{es:["mar","comida"],en:["sea","meal"]}
+  },
+];
+
+/* ============================
+   Estado y persistencia
+============================ */
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>Array.from(root.querySelectorAll(s));
+const state = {
+  query:"", cat:"todas", age:"todas", sort:"pop",
+  favorites: new Set(JSON.parse(localStorage.getItem("favorites")||"[]")),
+  theme: (()=>localStorage.getItem("theme")|| (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))(),
+  lang: (["es","en"].includes(LANG.get())? LANG.get() : "es")
+};
+const rootEl = document.documentElement;
+
+/* ============================
+   Tema
+============================ */
+function applyTheme(){
+  const dark = state.theme==="dark";
+  rootEl.classList.toggle("dark", dark);
+  const label = $("#theme-label");
+  label.textContent = dark ? "☀️ Modo Claro" : "🌙 Modo Oscuro";
+  $("#btn-theme").setAttribute("aria-pressed", dark?"true":"false");
+}
+applyTheme();
+$("#btn-theme").addEventListener("click", ()=>{
+  state.theme = (state.theme==="dark")?"light":"dark";
+  localStorage.setItem("theme", state.theme);
+  applyTheme();
+});
+
+/* ============================
+   i18n init
+============================ */
+function applyI18nToUI(){
+  applyI18n(state.lang);
+  $("#lang").value = state.lang;
+}
+applyI18nToUI();
+$("#lang").addEventListener("change",(e)=>{
+  state.lang = e.target.value;
+  LANG.set(state.lang);
+  applyI18nToUI();
+  applyFilters(); // re-render tarjetas con textos EN/ES
+});
+
+/* ============================
+   Utilidades
+============================ */
+function toast(msg,ms=2200){ const w=$("#toasts"); const n=document.createElement("div"); n.className="toast"; n.textContent=msg; w.appendChild(n); setTimeout(()=>{n.style.opacity=".0"; n.style.transition="opacity .3s";}, ms-350); setTimeout(()=>w.removeChild(n),ms); }
+function mins(m, lang){ return lang==="en" ? `${m} min` : `${m} min`; }
+function stars(n){ const s=Math.round(n*2)/2; return "⭐".repeat(Math.floor(s)) + (s%1? "½":""); }
+
+/* ============================
+   Carrusel
+============================ */
+const featured = RECIPES.slice(0,5);
+function renderCarousel(){
+  const slides=$("#slides");
+  slides.innerHTML = featured.map(r=>{
+    const t=r.title[state.lang]; return `
+      <figure class="slide">
+        <img src="${r.image}" alt="${t}" loading="lazy" />
+        <figcaption class="cap">
+          <strong>${t}</strong> · ${r.age} ${state.lang==="en"?"months":"meses"} · ${mins(r.time,state.lang)} · ${stars(r.rating)}
+        </figcaption>
+      </figure>`;
+  }).join("");
+}
+renderCarousel();
+$("#prev").addEventListener("click", ()=> $("#slides").scrollBy({left:-$("#slides").clientWidth,behavior:"smooth"}));
+$("#next").addEventListener("click", ()=> $("#slides").scrollBy({left: $("#slides").clientWidth,behavior:"smooth"}));
+
+/* ============================
+   Filtros y render
+============================ */
+function applyFilters(){
+  const q=state.query.toLowerCase().trim();
+  let list = RECIPES.filter(r=>{
+    const okCat = (state.cat==="todas") || r.cat===state.cat;
+    const okAge = (state.age==="todas") || r.age===state.age;
+    const okQ = !q || r.title[state.lang].toLowerCase().includes(q) ||
+                r.ingredients[state.lang].join(" ").toLowerCase().includes(q);
+    return okCat && okAge && okQ;
   });
+  if(state.sort==="pop") list.sort((a,b)=>b.rating-a.rating);
+  if(state.sort==="tiempo") list.sort((a,b)=>a.time-b.time);
+  if(state.sort==="alf") list.sort((a,b)=>a.title[state.lang].localeCompare(b.title[state.lang]));
+  renderGrid(list);
+}
+function cardHTML(r){
+  const fav = state.favorites.has(r.id);
+  const lang=state.lang;
+  return `
+  <article class="card" aria-label="${r.title[lang]}">
+    <img src="${r.image}" alt="${r.title[lang]}" loading="lazy">
+    <div class="card-body">
+      <h3 style="margin:.2rem 0">${r.title[lang]}</h3>
+      <div class="meta">
+        <span class="badge">⏱ ${mins(r.time,lang)}</span>
+        <span class="badge">👶 ${r.age} ${lang==="en"?"months":"meses"}</span>
+        <span class="badge rating" aria-label="Rating">${stars(r.rating)}</span>
+      </div>
+      <p class="muted" style="margin:.2rem 0">${r.desc[lang]}</p>
+      <div class="meta">
+        ${r.tags[lang].slice(0,3).map(t=>`<span class="badge">#${t}</span>`).join("")}
+      </div>
+      <div class="card-actions">
+        <button class="btn view" data-id="${r.id}" aria-label="${lang==='en'?'View recipe':'Ver receta'} ${r.title[lang]}">${lang==='en'?'View recipe':'Ver receta'}</button>
+        <button class="btn secondary fav" data-id="${r.id}" aria-pressed="${fav}" aria-label="${lang==='en'?'Save to favorites':'Guardar en favoritos'}">${fav? "❤️":"🤍"}</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderGrid(list){
+  const grid=$("#grid"), empty=$("#empty");
+  const lang=state.lang;
+  $("#results-count").textContent = `${list.length} ${lang==='en'?'recipe':'receta'}${list.length!==1?'s':''} ${lang==='en'?'found':'encontradas'}`;
+  if(list.length===0){ grid.innerHTML=""; empty.hidden=false; return; }
+  empty.hidden=true;
+  grid.innerHTML = list.map(cardHTML).join("");
+  $$(".card .btn.view").forEach(b=>b.addEventListener("click", e=>openModal(Number(e.currentTarget.dataset.id))));
+  $$(".card .btn.fav").forEach(b=>b.addEventListener("click", e=>toggleFav(Number(e.currentTarget.dataset.id))));
+}
+$("#q").addEventListener("input", e=>{ state.query=e.target.value; applyFilters(); });
+$("#btn-clear").addEventListener("click", ()=>{ $("#q").value=""; state.query=""; applyFilters(); $("#q").focus(); });
+$("#age").addEventListener("change", e=>{ state.age=e.target.value; applyFilters(); });
+$("#sort").addEventListener("change", e=>{ state.sort=e.target.value; applyFilters(); });
+$$(".chip").forEach(ch=>ch.addEventListener("click", ()=>{ $$(".chip").forEach(c=>c.setAttribute("aria-pressed","false")); ch.setAttribute("aria-pressed","true"); state.cat=ch.dataset.cat; applyFilters(); }));
 
-  function openModal(id) {
-    const recipe = recipes.find(r => r.id === id);
-    if (!recipe) return;
-    modalTitle.textContent = recipe.title;
-    modalDesc.textContent = recipe.description;
-    modalImg.src = recipe.image;
-    modalImg.alt = `Imagen de ${recipe.title}`;
-    modalIngredients.innerHTML = recipe.ingredients.map(i => `<li>${i}</li>`).join("");
-    modalSteps.innerHTML = recipe.steps.map(s => `<li>${s}</li>`).join("");
-    modal.classList.add("active");
-    modalCloseBtn.focus();
-    document.body.style.overflow = "hidden"; // Evitar scroll del fondo
-  }
+/* ============================
+   Favoritos
+============================ */
+function saveFavs(){ localStorage.setItem("favorites", JSON.stringify([...state.favorites])); }
+function updateFavCounter(){ $("#fav-count").textContent = state.favorites.size; }
+function toggleFav(id){
+  if(state.favorites.has(id)){ state.favorites.delete(id); toast(state.lang==='en'?'Removed from favorites':'Eliminado de favoritos'); }
+  else{ state.favorites.add(id); toast(state.lang==='en'?'Saved to favorites ❤️':'Guardado en favoritos ❤️'); }
+  saveFavs(); updateFavCounter(); applyFilters();
+}
+$("#btn-favs").addEventListener("click", ()=>{
+  if(state.favorites.size===0){ toast(state.lang==='en'?'No favorites yet':'Aún no tienes favoritos'); return; }
+  renderGrid(RECIPES.filter(r=>state.favorites.has(r.id)));
+});
 
-  modalCloseBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
+/* ============================
+   Modal accesible + focus trap
+============================ */
+let lastFocus=null, trapClean=null;
+function openModal(id){
+  const r=RECIPES.find(x=>x.id===id); if(!r) return;
+  const l=state.lang;
+  lastFocus=document.activeElement;
+  $("#modal-title").textContent=r.title[l];
+  $("#modal-sub").textContent=`${r.age} ${l==='en'?'months':'meses'} · ${mins(r.time,l)} · ${r.texture[l]} · ${stars(r.rating)}`;
+  $("#modal-desc").textContent=r.desc[l];
+  $("#modal-img").src=r.image; $("#modal-img").alt=r.title[l];
+  $("#m-age").textContent=`${r.age} ${l==='en'?'months':'meses'}`; $("#m-time").textContent=mins(r.time,l);
+  $("#m-texture").textContent=r.texture[l];
+  $("#m-allergens").textContent = r.allergens.length? r.allergens.join(", ") : (l==='en'?'None declared':'No declarados');
+  $("#m-ingredients").innerHTML = r.ingredients[l].map(i=>`<li>${i}</li>`).join("");
+  $("#m-steps").innerHTML = r.steps[l].map(s=>`<li>${s}</li>`).join("");
+  $("#modal").classList.add("active"); $("#modal-close").focus(); trapFocus($("#dialog")); document.body.style.overflow="hidden";
+}
+function closeModal(){ $("#modal").classList.remove("active"); document.body.style.overflow=""; releaseFocus(); if(lastFocus) lastFocus.focus(); }
+$("#modal-close").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && $("#modal").classList.contains("active")) closeModal(); });
+function trapFocus(container){
+  const F=()=>Array.from(container.querySelectorAll('a[href],button,textarea,input,select,[tabindex]:not([tabindex="-1"])')).filter(el=>!el.disabled && el.offsetParent!==null);
+  function onKey(e){ if(e.key!=="Tab")return; const nodes=F(); if(!nodes.length)return; const first=nodes[0], last=nodes[nodes.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); } }
+  container.addEventListener("keydown", onKey); trapClean=()=>container.removeEventListener("keydown", onKey);
+}
+function releaseFocus(){ if(trapClean) trapClean(); }
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("active")) {
-      closeModal();
-    }
-  });
+/* ============================
+   Tips (acordeón) + Formulario
+============================ */
+$$(".tip > button").forEach(btn=>btn.addEventListener("click", ()=>{ const a=btn.parentElement; a.setAttribute("aria-expanded", a.getAttribute("aria-expanded")==="true"?"false":"true"); }));
+$("#contact-form").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  let ok=true; const name=$("#name"), email=$("#email"), msg=$("#message");
+  $("#err-name").textContent = name.value.trim()? "": (state.lang==='en'?"Please enter your name.":"Por favor, indica tu nombre.");
+  $("#err-email").textContent = /\S+@\S+\.\S+/.test(email.value)? "": (state.lang==='en'?"Invalid email.":"Correo no válido.");
+  $("#err-message").textContent = msg.value.trim()? "": (state.lang==='en'?"Write a message.":"Escribe un mensaje.");
+  ok = !($("#err-name").textContent || $("#err-email").textContent || $("#err-message").textContent);
+  if(!ok) return;
+  $("#form-msg").style.display="block";
+  $("#form-msg").textContent = state.lang==='en' ? "Thanks! We received your message." : "¡Gracias! Hemos recibido tu mensaje.";
+  toast(state.lang==='en'?'Message sent ✅':'Mensaje enviado ✅');
+  e.target.reset();
+});
 
-  function closeModal() {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-  }
+/* ============================
+   Init + PWA register
+============================ */
+function updateFavCounter(){ $("#fav-count").textContent = state.favorites.size; }
+function applyBasics(){ applyFilters(); updateFavCounter(); $("#last-upd").textContent=new Date().toLocaleDateString(document.documentElement.lang==='en'?'en-GB':'es-ES',{year:'numeric',month:'long',day:'numeric'}); }
+applyBasics();
 
-  // Buscar recetas
-  searchInput.addEventListener("input", () => {
-    renderRecipes(searchInput.value.trim());
-  });
-
-  // Modo oscuro
-  const btnTheme = document.getElementById("btn-theme");
-  btnTheme.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-    if (document.body.classList.contains("dark")) {
-      btnTheme.textContent = "☀️ Modo Claro";
-    } else {
-      btnTheme.textContent = "🌙 Modo Oscuro";
-    }
-  });
-
-  // Consejos toggle
-  const tips = document.querySelectorAll("#tips .tip");
-  tips.forEach(tip => {
-    const header = tip.querySelector(".tip-header");
-    header.addEventListener("click", () => toggleTip(tip));
-    header.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleTip(tip);
-      }
-    });
-  });
-
-  function toggleTip(tip) {
-    const isActive = tip.classList.toggle("active");
-    const header = tip.querySelector(".tip-header");
-    const content = tip.querySelector(".tip-content");
-    header.setAttribute("aria-expanded", isActive);
-  }
-
-  // Formulario contacto
-  const form = document.getElementById("contact-form");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      alert("Por favor completa todos los campos correctamente.");
-      return;
-    }
-    alert("Gracias por contactarnos. Pronto te responderemos.");
-    form.reset();
-  });
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=> navigator.serviceWorker.register('service-worker.js'));
+}
 </script>
-
 </body>
 </html>
 
 
-
-
-
+ 
